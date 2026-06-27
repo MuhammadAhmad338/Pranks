@@ -1,24 +1,32 @@
-# Pranks 🎭😂
+# 🎭 Pranks
 
-Pranks is a fun entertainment app designed to create funny moments and harmless surprises for friends and family. Enjoy prank effects, joke features, and interactive experiences that make everyday moments more entertaining.
+Pranks is a fun Flutter app built to create entertaining and harmless prank experiences. Surprise your friends, enjoy funny reactions, and make everyday moments more enjoyable with interactive prank features.
 
 ## ✨ Features
 
-* 🎭 Fun prank experiences
-* 🔊 Entertaining sound effects
-* ⚡ Fast and simple user experience
-* 📱 Clean and easy-to-use interface
-* 🚀 Lightweight and responsive
+* 😂 Fun and entertaining prank experiences
+* 🔊 Realistic prank sounds and effects
+* 📱 Clean and modern UI
+* ⚡ Fast and lightweight performance
+* 🎯 Easy to use
 * 🔄 Regular updates and improvements
+
+---
 
 ## 📸 Screenshots
 
-Add screenshots of your app here.
+Add your screenshots here.
+
+| Home           | Prank Screen   |
+| -------------- | -------------- |
+| Add Screenshot | Add Screenshot |
 
 Example:
 
-/screenshots/home.png
-/screenshots/prank-screen.png
+```text id="f5wdn0"
+assets/screenshots/home.png
+assets/screenshots/prank.png
+```
 
 ---
 
@@ -26,89 +34,118 @@ Example:
 
 ### Prerequisites
 
-Make sure you have installed:
+Before running the project, make sure you have:
 
-* Node.js
-* npm or yarn
+* Flutter SDK installed
+* Dart SDK
+* Android Studio or VS Code
+* Android Emulator / iOS Simulator
 
-### Installation
+Check Flutter installation:
+
+```bash id="8l4vmh"
+flutter doctor
+```
+
+---
+
+## ⚙️ Installation
 
 Clone the repository:
 
-```bash
+```bash id="xagx0m"
 git clone https://github.com/yourusername/pranks.git
 ```
 
-Go into the project:
+Move into the project:
 
-```bash
+```bash id="fns6b2"
 cd pranks
 ```
 
-Install dependencies:
+Install packages:
 
-```bash
-npm install
+```bash id="7ofv9j"
+flutter pub get
 ```
 
-Start development server:
+Run the app:
 
-```bash
-npm run dev
+```bash id="lk4rwa"
+flutter run
 ```
 
-Build for production:
+Build APK:
 
-```bash
-npm run build
+```bash id="ygdxvc"
+flutter build apk
+```
+
+Build App Bundle:
+
+```bash id="nnb8zk"
+flutter build appbundle
 ```
 
 ---
 
 ## 🛠 Tech Stack
 
-* Frontend: (Add your framework)
-* Backend: (Optional)
-* Database: (Optional)
-
-Example:
-
-* React / Next.js
-* Tailwind CSS
-* Firebase
+* Flutter
+* Dart
+* Material Design
 
 ---
 
 ## 📂 Project Structure
 
-```text
-src/
-├── components/
-├── pages/
-├── assets/
+```text id="s0w67e"
+lib/
+├── screens/
+├── widgets/
+├── services/
+├── models/
 ├── utils/
-└── services/
+└── main.dart
 ```
 
 ---
 
-## 🎯 Purpose
+## 📦 Release Build
 
-Pranks was created to bring simple entertainment and fun interactions into a single easy-to-use app.
+Generate release APK:
+
+```bash id="jlwm1w"
+flutter build apk --release
+```
+
+Generate release AAB:
+
+```bash id="d1zodt"
+flutter build appbundle --release
+```
+
+---
 
 ## 🤝 Contributing
 
-Contributions, suggestions, and improvements are welcome.
+Contributions and suggestions are welcome.
 
 1. Fork the repository
-2. Create a feature branch
+2. Create your feature branch
 3. Commit changes
-4. Open a pull request
+4. Push changes
+5. Open a Pull Request
+
+---
 
 ## 📄 License
 
 This project is licensed under the MIT License.
 
-## 👨‍💻 Author
+---
 
-Built with fun and creativity.
+## 👨‍💻 Developer
+
+Made with Flutter and creativity 🎭
+
