@@ -120,10 +120,11 @@ class _SplashScreenState extends State<SplashScreen>
                       Opacity(
                         opacity: _loaderOpacity.value,
                         child: const SizedBox(
-                          width: 33,
-                          height: 33,
+                          width: 35,
+                          height: 35,
                           child: CircularProgressIndicator(
-                            strokeWidth: 5,
+                            strokeWidth: 8,
+                            strokeCap: StrokeCap.round,
                             color: CColors.blackColor,
                           ),
                         ),

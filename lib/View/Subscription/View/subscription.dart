@@ -1,9 +1,9 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:pranks/Utils/ccolors.dart';
-import 'package:pranks/Controller/subscriptionController.dart';
-import 'package:pranks/Widgets/customAppBar.dart';
 import 'package:pranks/Widgets/tappable.dart';
+import 'package:pranks/Widgets/customAppBar.dart';
+import 'package:pranks/Controller/subscriptionController.dart';
 
 class SubscriptionPage extends StatefulWidget {
   const SubscriptionPage({super.key});
