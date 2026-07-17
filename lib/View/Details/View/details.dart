@@ -2,19 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:pranks/Utils/ccolors.dart';
 import 'package:pranks/Widgets/customAppBar.dart';
 import 'package:pranks/Model/CarousalDataModel.dart';
-
 class DetailsScreen extends StatelessWidget {
   final CarouselItemModel item;
   final List<String> audioUrls;
   final List<String> images;
-
   const DetailsScreen({
     super.key,
     required this.item,
     required this.audioUrls,
     required this.images,
   });
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
