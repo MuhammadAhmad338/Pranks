@@ -1,5 +1,3 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:flutter/material.dart';
 import 'package:pranks/Utils/ccolors.dart';
 import 'package:pranks/Widgets/customAppBar.dart';
@@ -29,7 +27,7 @@ class DetailsScreen extends StatelessWidget {
             decoration: BoxDecoration(
               boxShadow: [
                 BoxShadow(
-                  color: CColors.blackColor.withOpacity(0.2),
+                  color: CColors.blackColor.withValues(alpha: 0.2),
                   offset: const Offset(0, 7),
                   blurRadius: 10,
                   spreadRadius: 0
@@ -69,7 +67,7 @@ class DetailsScreen extends StatelessWidget {
                       ),
                       boxShadow:  [
                         BoxShadow(
-                          color: CColors.blackColor.withOpacity(0.4),
+                          color: CColors.blackColor.withValues(alpha: 0.4),
                           offset:  const Offset(0, 7),
                           blurRadius: 10,
                           spreadRadius: 0,

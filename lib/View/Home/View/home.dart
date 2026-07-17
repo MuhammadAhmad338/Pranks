@@ -4,7 +4,8 @@ import 'package:pranks/Utils/const.dart';
 import 'package:pranks/Utils/ccolors.dart';
 import 'package:pranks/Model/CarousalDataModel.dart';
 import 'package:pranks/View/Prank/View/prankView.dart';
-import 'package:pranks/View/Settings/View/Settings.dart';
+import 'package:pranks/Widgets/customAppBar.dart';
+import 'package:pranks/Widgets/gradientTile.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -101,45 +102,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: CColors.yellowGradient,
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-            ),
-          ),
-        ),
-        centerTitle: true,
-        actions: [
-          GestureDetector(
-            onTap: () => Get.to(() => const SettingsScreen()),
-            child: Padding(
-              padding: const EdgeInsets.only(right: 12),
-              child: Image.asset(
-                "assets/images/settings.png",
-                height: 30,
-                width: 30,
-              ),
-            ),
-          ),
-        ],
-        title: const Text("Pranks",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 30,
-              color: CColors.blackColor,
-              wordSpacing: 1,
-              shadows: [
-                                  Shadow(
-                                    color: CColors.blackColor,
-                                    offset: Offset(0, 2),
-                                    blurRadius: 3,
-                                  ),
-                                ],
-            )),
-      ),
+      appBar: const CustomAppBar(title: "Pranks"),
       body: GridView.builder(
         padding: const EdgeInsets.all(8.0),
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -150,46 +113,14 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         itemCount: carouselData.length,
         itemBuilder: (context, index) {
-          // Get the scaling factor for this particular icon
-          final scale = getIconScale(carouselData[index].label);
-
-          return GestureDetector(
-            onTap: () => Get.to(() => PrankScreen(item: carouselData[index])),
-            child: Padding(
-              padding: const EdgeInsets.all(4.0),
-              child: Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: carouselData[index].gradient,
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  borderRadius: BorderRadius.circular(22),
-                ),
-                child: Container(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: carouselData[index].gradient.reversed.toList(),
-                      begin: Alignment.bottomLeft,
-                      end: Alignment.topRight,
-                    ),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Center(
-                      child: Transform.scale(
-                        scale: scale,
-                        child: Image.asset(
-                          carouselData[index].image,
-                          fit: BoxFit.contain,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
+          final item = carouselData[index];
+          return Padding(
+            padding: const EdgeInsets.all(4.0),
+            child: GradientTile(
+              image: item.image,
+              gradient: item.gradient,
+              imageScale: getIconScale(item.label),
+              onTap: () => Get.to(() => PrankScreen(item: item)),
             ),
           );
         },

@@ -24,7 +24,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         Get.find<FlashlightController>();
 
     return Scaffold(
-      appBar: const CustomAppBar(title: "Settings"),
+      appBar: const CustomAppBar(title: "Settings", showSettingsIcon: false),
       body: Padding(
         padding: const EdgeInsets.all(12.0),
         child: Column(
@@ -98,18 +98,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 child: Column(
                   children: [
-                    ListTile(
-                      title: const Text(
-                        "Subscription",
-                        style: TextStyle(fontSize: 20),
-                      ),
+                    _SettingsRow(
+                      icon: Icons.workspace_premium_rounded,
+                      title: "Subscription",
                       onTap: () => Get.to(() => const SubscriptionPage()),
                     ),
-                    ListTile(
-                      title: const Text(
-                        "Rate Us",
-                        style: TextStyle(fontSize: 20),
-                      ),
+                    const Divider(height: 1, indent: 16, endIndent: 16),
+                    _SettingsRow(
+                      icon: Icons.star_rounded,
+                      title: "Rate Us",
                       onTap: () async {
                         final Uri url = Uri.parse(
                             "https://play.google.com/store/apps/details?id=com.yourprankname.pranks");
@@ -126,11 +123,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         }
                       },
                     ),
-                    ListTile(
-                      title: const Text(
-                        "Privacy Policy",
-                        style: TextStyle(fontSize: 20),
-                      ),
+                    const Divider(height: 1, indent: 16, endIndent: 16),
+                    _SettingsRow(
+                      icon: Icons.privacy_tip_rounded,
+                      title: "Privacy Policy",
                       onTap: () async {
                         final Uri url = Uri.parse(
                             'https://sites.google.com/view/pranks-privacy-policy/home');
@@ -143,11 +139,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         }
                       },
                     ),
-                    ListTile(
-                      title: const Text(
-                        "Share Apps",
-                        style: TextStyle(fontSize: 20),
-                      ),
+                    const Divider(height: 1, indent: 16, endIndent: 16),
+                    _SettingsRow(
+                      icon: Icons.share_rounded,
+                      title: "Share Apps",
                       onTap: () {
                         Share.share(
                             'Check out this amazing app: https://play.google.com/store/apps/details?id=com.yourprankname.pranks');
@@ -160,6 +155,31 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _SettingsRow extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final VoidCallback onTap;
+
+  const _SettingsRow({
+    required this.icon,
+    required this.title,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      leading: Icon(icon, color: CColors.purpleAccentColor),
+      title: Text(
+        title,
+        style: const TextStyle(fontSize: 20),
+      ),
+      trailing: const Icon(Icons.chevron_right_rounded),
+      onTap: onTap,
     );
   }
 }

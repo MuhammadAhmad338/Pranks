@@ -1,8 +1,9 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
-import 'package:pranks/Utils/const.dart';
 import 'package:pranks/Utils/ccolors.dart';
 import 'package:pranks/Controller/subscriptionController.dart';
+import 'package:pranks/Widgets/customAppBar.dart';
+import 'package:pranks/Widgets/tappable.dart';
 
 class SubscriptionPage extends StatefulWidget {
   const SubscriptionPage({super.key});
@@ -18,38 +19,10 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: CColors.yellowGradient,
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-          ),
-        ),
-        centerTitle: true,
-        leading: GestureDetector(
-          onTap: () => Get.back(),
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Image.asset(
-              backUrl,
-              scale: 1.5,
-            ),
-          ),
-        ),
-        title: const Text(
-          "Premium Access",
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 22,
-            color: CColors.blackColor,
-            wordSpacing: 1,
-          ),
-        ),
-        actions: [
-          // Add restore purchases button
+      appBar: CustomAppBar(
+        title: "Premium Access",
+        showSettingsIcon: false,
+        trailingActions: [
           TextButton(
             onPressed: () {
               controller.restorePurchases();
@@ -223,7 +196,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                     const SizedBox(height: 20),
                     
                     // Subscribe button
-                    GestureDetector(
+                    Tappable(
                       onTap: () {
                         if (selectedIndex >= 0 && selectedIndex < currentOffering.availablePackages.length) {
                           final package = currentOffering.availablePackages[selectedIndex];
@@ -316,9 +289,10 @@ class SubscriptionWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return Tappable(
       onTap: onTap,
-      child: Container(
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 150),
         height: 100,
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(

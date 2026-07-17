@@ -1,7 +1,7 @@
-// ignore_for_file: deprecated_member_use
 import 'package:pranks/Utils/ccolors.dart';
 import 'package:flutter/material.dart';
 import 'package:pranks/Utils/const.dart';
+import 'package:pranks/Widgets/tappable.dart';
 
 class PrankContainerWidget extends StatelessWidget {
   final String label;
@@ -20,33 +20,37 @@ class PrankContainerWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return Tappable(
       onTap: onTap,
       child: Stack(
         children: [
-          Container(
-            width: isSelected
-                ? 100 // Increased width
-                : 100, // Increased width
-            height: isSelected
-                ? 100 // Increased height
-                : 100, // Increased height
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 150),
+            width: 100,
+            height: 100,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(20),
               gradient: LinearGradient(colors: colors),
               border: Border.all(
                 color: isSelected
-                    ? CColors.blackColor.withOpacity(0.4)
+                    ? CColors.blackColor.withValues(alpha: 0.4)
                     : Colors.transparent,
                 width: isSelected ? 5 : 0,
               ),
+              boxShadow: isSelected
+                  ? [
+                      BoxShadow(
+                        color: colors.last.withValues(alpha: 0.5),
+                        offset: const Offset(0, 4),
+                        blurRadius: 8,
+                      ),
+                    ]
+                  : null,
             ),
             child: Center(
               child: Image.asset(
                 image,
-                height: isSelected
-                    ? 100 // Adjusted height
-                    : 100, // Adjusted height
+                height: 100,
                 fit: BoxFit.cover,
               ),
             ),

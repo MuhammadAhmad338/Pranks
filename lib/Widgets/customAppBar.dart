@@ -6,7 +6,14 @@ import '../View/Settings/View/Settings.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
-  const CustomAppBar({super.key, required this.title});
+  final bool showSettingsIcon;
+  final List<Widget> trailingActions;
+  const CustomAppBar({
+    super.key,
+    required this.title,
+    this.showSettingsIcon = true,
+    this.trailingActions = const [],
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -19,30 +26,49 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
               end: Alignment.bottomRight,
             ),
           ),
+          child: Stack(
+            children: [
+              Positioned(
+                top: -10,
+                left: -10,
+                child: Opacity(
+                  opacity: 0.6,
+                  child: Image.asset(
+                    "assets/images/appbarcloud.png",
+                    width: 70,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
         centerTitle: true,
-        leading: GestureDetector(
-            onTap: () => Get.back(),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 15),
-              child: Image.asset(
-                backUrl,
-                height: 30,
-                width: 30,
-              ),
-            )),
+        leading: Navigator.canPop(context)
+            ? GestureDetector(
+                onTap: () => Get.back(),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 15),
+                  child: Image.asset(
+                    backUrl,
+                    height: 30,
+                    width: 30,
+                  ),
+                ))
+            : null,
         actions: [
-          GestureDetector(
-            onTap: () => Get.to(() => const SettingsScreen()),
-            child: Padding(
-              padding: const EdgeInsets.only(right: 12),
-              child: Image.asset(
-                "assets/images/settings.png",
-                height: 30,
-                width: 30,
+          if (showSettingsIcon)
+            GestureDetector(
+              onTap: () => Get.to(() => const SettingsScreen()),
+              child: Padding(
+                padding: const EdgeInsets.only(right: 12),
+                child: Image.asset(
+                  "assets/images/settings.png",
+                  height: 30,
+                  width: 30,
+                ),
               ),
             ),
-          ),
+          ...trailingActions,
         ],
         title: Text(title,
             style: const TextStyle(

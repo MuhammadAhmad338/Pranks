@@ -1,5 +1,6 @@
-import 'package:audioplayers/audioplayers.dart';
+import 'dart:developer';
 import 'package:get/get.dart';
+import 'package:audioplayers/audioplayers.dart';
 
 class AudioController extends GetxController {
   final AudioPlayer audioPlayer = AudioPlayer();
@@ -18,7 +19,7 @@ class AudioController extends GetxController {
       await audioPlayer.play(AssetSource(audioPath));
       isPlaying.value = true;
     } catch (e) {
-      print("Error playing audio: $e");
+      log('Error playing audio: ${e.toString()}');
     }
   }
 
@@ -27,7 +28,7 @@ class AudioController extends GetxController {
       await audioPlayer.stop();
       isPlaying.value = false;
     } catch (e) {
-      print("Error stopping audio: $e");
+      log('Error stopping audio: ${e.toString()}');
     }
   }
 
@@ -35,7 +36,7 @@ class AudioController extends GetxController {
     try {
       await audioPlayer.play(AssetSource('sounds/beep/beep.wav'));
     } catch (e) {
-      print('Error playing beep: $e');
+      log('Error playing beep: ${e.toString()}');
     }
   }
 

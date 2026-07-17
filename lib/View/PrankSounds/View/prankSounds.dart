@@ -7,6 +7,7 @@ import 'package:pranks/Controller/flashController.dart';
 import 'package:pranks/Controller/switchController.dart';
 import 'package:pranks/View/Settings/View/Settings.dart';
 import 'package:pranks/Widgets/prankContainer.dart';
+import 'package:pranks/Widgets/tappable.dart';
 
 class PrankScreenView extends StatefulWidget {
   final List<String> audios;
@@ -111,13 +112,26 @@ class _PrankScreenViewState extends State<PrankScreenView>
                   end: Alignment.bottomRight,
                 ),
               ),
-              child: Column(
+              child: Stack(
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.only(top: 70),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
+                  Positioned(
+                    top: -10,
+                    left: -10,
+                    child: Opacity(
+                      opacity: 0.6,
+                      child: Image.asset(
+                        "assets/images/appbarcloud.png",
+                        width: 70,
+                      ),
+                    ),
+                  ),
+                  Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(top: 70),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
                         GestureDetector(
                             onTap: () {
                               audioController.stopAudio();
@@ -159,7 +173,8 @@ class _PrankScreenViewState extends State<PrankScreenView>
                   const SizedBox(height: 12),
                   Padding(
                     padding: const EdgeInsets.all(80),
-                    child: GestureDetector(
+                    child: Tappable(
+                      pressedScale: 0.8,
                       onTap: playSelectedAudio,
                       onLongPress: () {
                         String audioToPlay = selectedIndex != null
@@ -227,6 +242,8 @@ class _PrankScreenViewState extends State<PrankScreenView>
                       ],
                     ),
                   ),
+                ],
+              ),
                 ],
               ),
             ),
