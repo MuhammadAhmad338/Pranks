@@ -39,7 +39,7 @@ dependencies:
   share_plus: ^10.1.4
   torch_light: ^1.1.0
   vibration: ^3.1.2
-  purchases_flutter: ^8.7.2
+  purchases_flutter: 10.14.0
   in_app_purchase: ^3.2.1
   audioplayers: ^6.4.0
   get_storage: ^2.1.1
