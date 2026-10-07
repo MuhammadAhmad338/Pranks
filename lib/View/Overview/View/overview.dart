@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:pranks/Utils/ccolors.dart';
 import 'package:pranks/Widgets/customAppBar.dart';
 import '../../Home/View/home.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class OverviewScreen extends StatelessWidget {
   const OverviewScreen({super.key});
@@ -157,7 +158,11 @@ class OverviewScreen extends StatelessWidget {
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
-                      onPressed: () => Get.off(() => const HomeScreen()),
+                      onPressed: () async {
+                        final prefs = await SharedPreferences.getInstance();
+                        await prefs.setBool('hasSeenOnboarding', true);
+                        Get.offAll(() => const HomeScreen());
+                      },
                       style: ElevatedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 18),
                         backgroundColor: CColors.purpleAccentColor,

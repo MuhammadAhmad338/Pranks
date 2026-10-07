@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:pranks/Utils/ccolors.dart';
 import 'package:pranks/View/GetStarted/View/getStarted.dart'
     show GetStartedScreen;
+import 'package:pranks/View/Home/View/home.dart' show HomeScreen;
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -42,8 +44,17 @@ class _SplashScreenState extends State<SplashScreen>
 
     _controller.forward();
 
-    Future.delayed(const Duration(milliseconds: 2200), () {
-      if (mounted) Get.off(() => const GetStartedScreen());
+    Future.delayed(const Duration(milliseconds: 2200), () async {
+      if (mounted) {
+        final prefs = await SharedPreferences.getInstance();
+        final hasSeenOnboarding = prefs.getBool('hasSeenOnboarding') ?? false;
+
+        if (hasSeenOnboarding) {
+          Get.off(() => const HomeScreen());
+        } else {
+          Get.off(() => const GetStartedScreen());
+        }
+      }
     });
   }
 
