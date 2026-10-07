@@ -1,7 +1,8 @@
 import 'package:get/get.dart';
-import '../../Home/View/home.dart';
 import 'package:flutter/material.dart';
 import 'package:pranks/Utils/ccolors.dart';
+import 'package:pranks/View/GetStarted/View/getStarted.dart'
+    show GetStartedScreen;
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -42,7 +43,7 @@ class _SplashScreenState extends State<SplashScreen>
     _controller.forward();
 
     Future.delayed(const Duration(milliseconds: 2200), () {
-      if (mounted) Get.off(() => const HomeScreen());
+      if (mounted) Get.off(() => const GetStartedScreen());
     });
   }
 

@@ -6,6 +6,8 @@ import 'package:pranks/Model/CarousalDataModel.dart';
 import 'package:pranks/View/Prank/View/prankView.dart';
 import 'package:pranks/Widgets/customAppBar.dart';
 import 'package:pranks/Widgets/gradientTile.dart';
+import 'package:pranks/View/Overview/View/overview.dart';
+import 'package:pranks/View/GetStarted/View/getStarted.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
