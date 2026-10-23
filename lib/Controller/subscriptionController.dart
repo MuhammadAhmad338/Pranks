@@ -12,6 +12,9 @@ class SubscriptionController extends GetxController {
   // Track the premium status
   final hasPremium = false.obs;
 
+  // TEMPORARY: Set to true to bypass subscription for testing
+  static const bool bypassSubscriptionForTesting = false;
+
   // Storage key constants
   static const String _keyIsPremium = 'is_premium';
 
@@ -20,13 +23,11 @@ class SubscriptionController extends GetxController {
 
   // List of premium prank types - you can adjust this as needed
   final premiumPrankTypes = <String>[
+    'Fart Sound',
     'Gun Sound',
-    'Piano Sound',
-    'Glass Sound',
-    'Scissors Sound',
+    'Burp Sound',
     'Tazer Sound',
   ].obs;
-
 
   // Entitlement identifier in RevenueCat
   static const String entitlementId = 'premium';
@@ -56,6 +57,10 @@ class SubscriptionController extends GetxController {
 
   /// Helper to check if entitlement is active
   bool _checkIsEntitled(CustomerInfo customerInfo) {
+    if (bypassSubscriptionForTesting) {
+      debugPrint('⚠️ SUBSCRIPTION BYPASS ACTIVE - All features unlocked');
+      return true;
+    }
     return customerInfo.entitlements.all[entitlementId]?.isActive ??
         customerInfo.entitlements.all['gold']?.isActive ??
         false;
@@ -113,6 +118,41 @@ class SubscriptionController extends GetxController {
   Future<void> _loadOfferings() async {
     try {
       offerings.value = await Purchases.getOfferings();
+
+      // Debug: Log all available packages
+      final currentOffering = offerings.value?.current;
+      if (currentOffering != null) {
+        debugPrint('=== OFFERING DEBUG ===');
+        debugPrint('Offering ID: ${currentOffering.identifier}');
+        debugPrint(
+            'Available packages count: ${currentOffering.availablePackages.length}');
+        for (var i = 0; i < currentOffering.availablePackages.length; i++) {
+          final pkg = currentOffering.availablePackages[i];
+          debugPrint('Package $i: ${pkg.identifier}');
+          debugPrint('  Product ID: ${pkg.storeProduct.identifier}');
+          debugPrint('  Title: ${pkg.storeProduct.title}');
+          debugPrint('  Price: ${pkg.storeProduct.priceString}');
+          debugPrint('  Type: ${pkg.packageType}');
+        }
+        debugPrint('=== END OFFERING DEBUG ===');
+      } else {
+        debugPrint('No current offering found');
+      }
+
+      // Debug: Check all offerings (not just current)
+      final allOfferings = offerings.value?.all;
+      if (allOfferings != null) {
+        debugPrint('=== ALL OFFERINGS ===');
+        allOfferings.forEach((key, offering) {
+          debugPrint(
+              'Offering: $key (packages: ${offering.availablePackages.length})');
+          offering.availablePackages.forEach((pkg) {
+            debugPrint(
+                '  - ${pkg.identifier}: ${pkg.storeProduct.priceString}');
+          });
+        });
+        debugPrint('=== END ALL OFFERINGS ===');
+      }
     } catch (e) {
       debugPrint('Error loading offerings: $e');
     }
@@ -127,7 +167,6 @@ class SubscriptionController extends GetxController {
 
       isSubscribed.value = isPro;
       hasPremium.value = isPro;
-
 
       // Save the updated state to local storage
       _saveSubscriptionState();
@@ -158,6 +197,10 @@ class SubscriptionController extends GetxController {
   }
 
   bool isPrankLocked(String prankType) {
+    if (bypassSubscriptionForTesting) {
+      debugPrint('⚠️ SUBSCRIPTION BYPASS - Unlocking: $prankType');
+      return false;
+    }
     if (hasPremium.value) return false;
 
     return premiumPrankTypes.contains(prankType);
@@ -226,5 +269,3 @@ class SubscriptionController extends GetxController {
     }
   }
 }
-
-

@@ -44,13 +44,14 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
       ),
       body: Obx(() {
         if (controller.isLoading.value) {
-          return const Center(child: SizedBox(
-            width: 30,
-            height: 30,
-            child: CircularProgressIndicator(
-              strokeWidth: 7,
-              color: CColors.yellowColor,
-            )));
+          return const Center(
+              child: SizedBox(
+                  width: 30,
+                  height: 30,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 7,
+                    color: CColors.yellowColor,
+                  )));
         }
 
         if (controller.isSubscribed.value) {
@@ -111,7 +112,8 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
         }
 
         final currentOffering = controller.offerings.value?.current;
-        if (currentOffering == null || currentOffering.availablePackages.isEmpty) {
+        if (currentOffering == null ||
+            currentOffering.availablePackages.isEmpty) {
           return Center(
             child: Padding(
               padding: const EdgeInsets.all(24.0),
@@ -159,13 +161,13 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
           );
         }
 
-
         return SingleChildScrollView(
           child: Column(
             children: [
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
+                padding:
+                    const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
                 decoration: const BoxDecoration(
                   gradient: LinearGradient(
                     colors: CColors.yellowGradient,
@@ -193,12 +195,10 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                   ],
                 ),
               ),
-
               Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: Column(
                   children: [
-
                     // Benefits section
                     Container(
                       padding: const EdgeInsets.all(16),
@@ -236,9 +236,12 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                       ),
                     ),
                     const SizedBox(height: 24),
-                    
+
                     // Subscription options
-                    ...currentOffering.availablePackages.asMap().entries.map((entry) {
+                    ...currentOffering.availablePackages
+                        .asMap()
+                        .entries
+                        .map((entry) {
                       final index = entry.key;
                       final package = entry.value;
                       return Padding(
@@ -252,14 +255,17 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                         ),
                       );
                     }),
-                    
+
                     const SizedBox(height: 20),
-                    
+
                     // Subscribe button
                     Tappable(
                       onTap: () {
-                        if (selectedIndex >= 0 && selectedIndex < currentOffering.availablePackages.length) {
-                          final package = currentOffering.availablePackages[selectedIndex];
+                        if (selectedIndex >= 0 &&
+                            selectedIndex <
+                                currentOffering.availablePackages.length) {
+                          final package =
+                              currentOffering.availablePackages[selectedIndex];
                           controller.purchasePackage(package);
                         } else {
                           Get.snackbar(
@@ -275,7 +281,8 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                         decoration: BoxDecoration(
                           color: CColors.blackColor,
                           borderRadius: BorderRadius.circular(32),
-                          border: Border.all(color: CColors.blackColor, width: 2.0),
+                          border:
+                              Border.all(color: CColors.blackColor, width: 2.0),
                         ),
                         child: const Center(
                           child: Text(
@@ -290,9 +297,9 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                         ),
                       ),
                     ),
-                    
+
                     const SizedBox(height: 16),
-                    
+
                     // Terms text
                     const Text(
                       "Subscription will automatically renew. Cancel anytime through your app store settings.",
@@ -311,7 +318,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
       }),
     );
   }
-  
+
   Widget _buildBenefitRow(IconData icon, String text) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
@@ -353,7 +360,6 @@ class SubscriptionWidget extends StatelessWidget {
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 150),
-        height: 100,
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: isSelected ? CColors.blackColor : CColors.yellowColor,
@@ -366,28 +372,37 @@ class SubscriptionWidget extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
                     title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 18,
+                      fontSize: 16,
                       fontWeight: FontWeight.bold,
-                      color: isSelected ? CColors.whiteColor : CColors.blackColor,
+                      color:
+                          isSelected ? CColors.whiteColor : CColors.blackColor,
                     ),
                   ),
+                  const SizedBox(height: 4),
                   Text(
                     subtitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 14,
-                      color: isSelected ? CColors.whiteColor : CColors.blackColor,
+                      fontSize: 13,
+                      color:
+                          isSelected ? CColors.whiteColor : CColors.blackColor,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                 ],
               ),
             ),
+            const SizedBox(width: 8),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
                 borderRadius: const BorderRadius.all(Radius.circular(12)),
                 color: isSelected ? CColors.whiteColor : CColors.blackColor,
@@ -395,7 +410,8 @@ class SubscriptionWidget extends StatelessWidget {
               child: Text(
                 price,
                 style: TextStyle(
-                  fontSize: 18,
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
                   color: isSelected ? CColors.blackColor : CColors.whiteColor,
                 ),
               ),
