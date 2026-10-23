@@ -1,13 +1,13 @@
 import 'package:get/get.dart';
-import 'package:pranks/Utils/const.dart';
 import 'package:flutter/material.dart';
+import 'package:pranks/Utils/const.dart';
 import 'package:pranks/Utils/ccolors.dart';
+import 'package:pranks/Widgets/tappable.dart';
+import 'package:pranks/Widgets/prankContainer.dart';
 import 'package:pranks/Controller/audioController.dart';
 import 'package:pranks/Controller/flashController.dart';
 import 'package:pranks/Controller/switchController.dart';
 import 'package:pranks/View/Settings/View/Settings.dart';
-import 'package:pranks/Widgets/prankContainer.dart';
-import 'package:pranks/Widgets/tappable.dart';
 
 class PrankScreenView extends StatefulWidget {
   final List<String> audios;
@@ -132,118 +132,127 @@ class _PrankScreenViewState extends State<PrankScreenView>
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                        GestureDetector(
-                            onTap: () {
-                              audioController.stopAudio();
-                              Get.back();
-                            },
-                            child: Padding(
-                              padding: const EdgeInsets.only(left: 20),
-                              child: Image.asset(backUrl, scale: 1.5),
-                            )),
-                        Expanded(
-                          child: Center(
-                            child: Text(
-                              widget.label,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: CColors.blackColor,
-                                shadows: [
-                                  Shadow(
+                            GestureDetector(
+                                behavior: HitTestBehavior.opaque,
+                                onTap: () {
+                                  audioController.stopAudio();
+                                  if (Navigator.canPop(context)) {
+                                    Navigator.of(context).pop();
+                                  } else {
+                                    Get.back();
+                                  }
+                                },
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 20, vertical: 8),
+                                  child: Image.asset(backUrl, scale: 1.5),
+                                )),
+
+                            Expanded(
+                              child: Center(
+                                child: Text(
+                                  widget.label,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
                                     color: CColors.blackColor,
-                                    offset: Offset(0, 2),
-                                    blurRadius: 3,
+                                    shadows: [
+                                      Shadow(
+                                        color: CColors.blackColor,
+                                        offset: Offset(0, 2),
+                                        blurRadius: 3,
+                                      ),
+                                    ],
+                                    fontSize: 28,
                                   ),
-                                ],
-                                fontSize: 28,
+                                  textAlign: TextAlign.center,
+                                ),
                               ),
-                              textAlign: TextAlign.center,
+                            ),
+                            GestureDetector(
+                                onTap: () =>
+                                    Get.to(() => const SettingsScreen()),
+                                child: Padding(
+                                  padding: const EdgeInsets.only(right: 20),
+                                  child: Image.asset(settingsUrl, scale: 1.4),
+                                )),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Padding(
+                        padding: const EdgeInsets.all(80),
+                        child: Tappable(
+                          pressedScale: 0.8,
+                          onTap: playSelectedAudio,
+                          onLongPress: () {
+                            String audioToPlay = selectedIndex != null
+                                ? widget.audios[selectedIndex!]
+                                : widget.audio;
+
+                            audioController.setLooping(isLooping);
+                            audioController.playAudio(audioToPlay);
+
+                            if (flashlightController.isSwitchEnabled.value) {
+                              flashlightController.startTorchFlicker();
+                            }
+                            if (switchViewController.vibrateSoundSwitch.value) {
+                              switchViewController.enableVibration(true);
+                            }
+                          },
+                          onLongPressUp: () {
+                            if (!isLooping) {
+                              audioController.stopAudio();
+                              flashlightController.stopTorchFlicker();
+                              if (switchViewController
+                                  .vibrateSoundSwitch.value) {
+                                switchViewController.enableVibration(true);
+                              }
+                            }
+                          },
+                          child: Center(
+                            child: Padding(
+                              padding: const EdgeInsets.only(left: 25),
+                              child: Image.asset(
+                                currentImage,
+                                height: 200,
+                                fit: BoxFit.cover,
+                              ),
                             ),
                           ),
                         ),
-                        GestureDetector(
-                            onTap: () => Get.to(() => const SettingsScreen()),
-                            child: Padding(
-                              padding: const EdgeInsets.only(right: 20),
-                              child: Image.asset(settingsUrl, scale: 1.4),
-                            )),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Padding(
-                    padding: const EdgeInsets.all(80),
-                    child: Tappable(
-                      pressedScale: 0.8,
-                      onTap: playSelectedAudio,
-                      onLongPress: () {
-                        String audioToPlay = selectedIndex != null
-                            ? widget.audios[selectedIndex!]
-                            : widget.audio;
-
-                        audioController.setLooping(isLooping);
-                        audioController.playAudio(audioToPlay);
-
-                        if (flashlightController.isSwitchEnabled.value) {
-                          flashlightController.startTorchFlicker();
-                        }
-                        if (switchViewController.vibrateSoundSwitch.value) {
-                          switchViewController.enableVibration(true);
-                        }
-                      },
-                      onLongPressUp: () {
-                        if (!isLooping) {
-                          audioController.stopAudio();
-                          flashlightController.stopTorchFlicker();
-                          if (switchViewController.vibrateSoundSwitch.value) {
-                            switchViewController.enableVibration(true);
-                          }
-                        }
-                      },
-                      child: Center(
-                        child: Padding(
-                          padding: const EdgeInsets.only(left: 25),
-                          child: Image.asset(
-                            currentImage,
-                            height: 200,
-                            fit: BoxFit.cover,
-                          ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        child: Row(
+                          children: [
+                            const Text(
+                              "LOOP",
+                              style: TextStyle(
+                                  fontWeight: FontWeight.bold, fontSize: 25),
+                            ),
+                            const SizedBox(
+                              width: 10,
+                            ),
+                            Switch(
+                              value: isLooping,
+                              onChanged: (value) {
+                                setState(() {
+                                  isLooping = value;
+                                  if (!value) {
+                                    audioController.stopAudio();
+                                    flashlightController.stopTorchFlicker();
+                                  }
+                                  audioController.setLooping(value);
+                                });
+                              },
+                              activeColor: CColors.yellowColor,
+                              activeTrackColor: CColors.greenColor,
+                            ),
+                          ],
                         ),
                       ),
-                    ),
+                    ],
                   ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Row(
-                      children: [
-                        const Text(
-                          "LOOP",
-                          style: TextStyle(
-                              fontWeight: FontWeight.bold, fontSize: 25),
-                        ),
-                        const SizedBox(
-                          width: 10,
-                        ),
-                        Switch(
-                          value: isLooping,
-                          onChanged: (value) {
-                            setState(() {
-                              isLooping = value;
-                              if (!value) {
-                                audioController.stopAudio();
-                                flashlightController.stopTorchFlicker();
-                              }
-                              audioController.setLooping(value);
-                            });
-                          },
-                          activeColor: CColors.yellowColor,
-                          activeTrackColor: CColors.greenColor,
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
                 ],
               ),
             ),

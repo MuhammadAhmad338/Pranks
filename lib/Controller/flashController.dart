@@ -1,10 +1,11 @@
+// ignore_for_file: file_names
 import 'package:get/get.dart';
 import 'package:torch_light/torch_light.dart';
 
 class FlashlightController extends GetxController {
   bool _isFlickering = false;
   final RxBool _isSwitchEnabled = false.obs;
-  
+
   bool get isFlickering => _isFlickering;
   RxBool get isSwitchEnabled => _isSwitchEnabled;
 

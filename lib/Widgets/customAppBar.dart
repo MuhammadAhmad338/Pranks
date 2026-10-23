@@ -44,16 +44,20 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         ),
         centerTitle: true,
         leading: Navigator.canPop(context)
-            ? GestureDetector(
-                onTap: () => Get.back(),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 15),
-                  child: Image.asset(
-                    backUrl,
-                    height: 30,
-                    width: 30,
-                  ),
-                ))
+            ? IconButton(
+                icon: Image.asset(
+                  backUrl,
+                  height: 30,
+                  width: 30,
+                ),
+                onPressed: () {
+                  if (Navigator.canPop(context)) {
+                    Navigator.of(context).pop();
+                  } else {
+                    Get.back();
+                  }
+                },
+              )
             : null,
         actions: [
           if (showSettingsIcon)

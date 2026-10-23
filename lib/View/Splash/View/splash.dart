@@ -1,10 +1,10 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:pranks/Utils/ccolors.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:pranks/View/Home/View/home.dart' show HomeScreen;
 import 'package:pranks/View/GetStarted/View/getStarted.dart'
     show GetStartedScreen;
-import 'package:pranks/View/Home/View/home.dart' show HomeScreen;
-import 'package:shared_preferences/shared_preferences.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});

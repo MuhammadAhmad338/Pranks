@@ -112,28 +112,88 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
 
         final currentOffering = controller.offerings.value?.current;
         if (currentOffering == null || currentOffering.availablePackages.isEmpty) {
-          return const Center(
-            child: Text('No subscription packages available right now.'),
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24.0),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(
+                    Icons.workspace_premium_outlined,
+                    size: 64,
+                    color: Colors.amber,
+                  ),
+                  const SizedBox(height: 16),
+                  const Text(
+                    'No Subscription Packages Available',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                      color: CColors.blackColor,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  const Text(
+                    'Please make sure your Google Play / RevenueCat products and offerings are configured and active.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 14, color: Colors.grey),
+                  ),
+                  const SizedBox(height: 24),
+                  ElevatedButton.icon(
+                    onPressed: () => controller.initPurchases(),
+                    icon: const Icon(Icons.refresh, color: Colors.white),
+                    label: const Text(
+                      'Retry',
+                      style: TextStyle(color: Colors.white, fontSize: 16),
+                    ),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: CColors.blackColor,
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 24, vertical: 12),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           );
         }
+
 
         return SingleChildScrollView(
           child: Column(
             children: [
-              Image.asset(
-                "assets/images/premium_banner.png", // Make sure to add this asset
-                height: 200,
-                fit: BoxFit.cover,
-              ),
-              const SizedBox(height: 16),
-              const Text(
-                "Unlock All Premium Pranks",
-                style: TextStyle(
-                  fontSize: 28,
-                  color: CColors.blackColor,
-                  fontWeight: FontWeight.bold,
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: CColors.yellowGradient,
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                ),
+                child: Column(
+                  children: [
+                    Image.asset(
+                      "assets/images/pranksounds.png",
+                      height: 120,
+                      fit: BoxFit.contain,
+                    ),
+                    const SizedBox(height: 12),
+                    const Text(
+                      "Unlock All Premium Pranks",
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 26,
+                        color: CColors.blackColor,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
                 ),
               ),
+
               Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: Column(

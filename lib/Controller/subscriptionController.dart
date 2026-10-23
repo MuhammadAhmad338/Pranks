@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter/foundation.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
@@ -23,7 +24,12 @@ class SubscriptionController extends GetxController {
     'Piano Sound',
     'Glass Sound',
     'Scissors Sound',
+    'Tazer Sound',
   ].obs;
+
+
+  // Entitlement identifier in RevenueCat
+  static const String entitlementId = 'premium';
 
   @override
   void onInit() {
@@ -48,15 +54,34 @@ class SubscriptionController extends GetxController {
     debugPrint('Saved subscription state: ${hasPremium.value}');
   }
 
+  /// Helper to check if entitlement is active
+  bool _checkIsEntitled(CustomerInfo customerInfo) {
+    return customerInfo.entitlements.all[entitlementId]?.isActive ??
+        customerInfo.entitlements.all['gold']?.isActive ??
+        false;
+  }
+
   Future<void> initPurchases() async {
     isLoading.value = true;
 
     try {
       await Purchases.setLogLevel(kDebugMode ? LogLevel.debug : LogLevel.error);
 
-      const apiKey = 'goog_FJFozujwLDkGNBZHdgkNFbABgLy';
+      // RevenueCat API Key (supports Android / iOS)
+      String apiKey = 'goog_FJFozujwLDkGNBZHdgkNFbABgLy';
+      if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
+        apiKey = 'appl_FJFozujwLDkGNBZHdgkNFbABgLy';
+      }
 
       await Purchases.configure(PurchasesConfiguration(apiKey));
+
+      // Listen to real-time subscription changes
+      Purchases.addCustomerInfoUpdateListener((customerInfo) {
+        final isPro = _checkIsEntitled(customerInfo);
+        isSubscribed.value = isPro;
+        hasPremium.value = isPro;
+        _saveSubscriptionState();
+      });
 
       // Update purchase status from server
       await _updatePurchaseStatus();
@@ -72,7 +97,7 @@ class SubscriptionController extends GetxController {
   Future<void> _updatePurchaseStatus() async {
     try {
       final customerInfo = await Purchases.getCustomerInfo();
-      final isPro = customerInfo.entitlements.all['gold']?.isActive ?? false;
+      final isPro = _checkIsEntitled(customerInfo);
 
       // Update the subscription status
       isSubscribed.value = isPro;
@@ -98,15 +123,35 @@ class SubscriptionController extends GetxController {
       isLoading.value = true;
       final purchaseResult = await Purchases.purchasePackage(package);
 
-      isSubscribed.value =
-          purchaseResult.customerInfo.entitlements.all['gold']?.isActive ??
-              false;
-      hasPremium.value = isSubscribed.value;
+      final isPro = _checkIsEntitled(purchaseResult.customerInfo);
+
+      isSubscribed.value = isPro;
+      hasPremium.value = isPro;
+
 
       // Save the updated state to local storage
       _saveSubscriptionState();
+
+      if (isPro) {
+        Get.snackbar(
+          'Success!',
+          'You now have full access to all prank sounds!',
+          backgroundColor: const Color(0xFFD4EDDA),
+          colorText: const Color(0xFF155724),
+          snackPosition: SnackPosition.BOTTOM,
+          margin: const EdgeInsets.all(12),
+        );
+      }
     } catch (e) {
       debugPrint('Error during purchase: $e');
+      Get.snackbar(
+        'Purchase Failed',
+        'Could not complete purchase. Please try again.',
+        backgroundColor: const Color(0xFFF8D7DA),
+        colorText: const Color(0xFF721C24),
+        snackPosition: SnackPosition.BOTTOM,
+        margin: const EdgeInsets.all(12),
+      );
     } finally {
       isLoading.value = false;
     }
@@ -122,14 +167,43 @@ class SubscriptionController extends GetxController {
     try {
       isLoading.value = true;
       final customerInfo = await Purchases.restorePurchases();
-      isSubscribed.value =
-          customerInfo.entitlements.all['gold']?.isActive ?? false;
-      hasPremium.value = isSubscribed.value;
+      final isPro = _checkIsEntitled(customerInfo);
+
+      isSubscribed.value = isPro;
+      hasPremium.value = isPro;
 
       // Save the updated state to local storage
       _saveSubscriptionState();
+
+      if (isPro) {
+        Get.snackbar(
+          'Purchases Restored',
+          'Your premium access has been restored!',
+          backgroundColor: const Color(0xFFD4EDDA),
+          colorText: const Color(0xFF155724),
+          snackPosition: SnackPosition.BOTTOM,
+          margin: const EdgeInsets.all(12),
+        );
+      } else {
+        Get.snackbar(
+          'No Purchases Found',
+          'No active premium subscription found to restore.',
+          backgroundColor: const Color(0xFFFFF3CD),
+          colorText: const Color(0xFF856404),
+          snackPosition: SnackPosition.BOTTOM,
+          margin: const EdgeInsets.all(12),
+        );
+      }
     } catch (e) {
       debugPrint('Error restoring purchases: $e');
+      Get.snackbar(
+        'Restore Failed',
+        'Could not restore purchases. Please try again.',
+        backgroundColor: const Color(0xFFF8D7DA),
+        colorText: const Color(0xFF721C24),
+        snackPosition: SnackPosition.BOTTOM,
+        margin: const EdgeInsets.all(12),
+      );
     } finally {
       isLoading.value = false;
     }
@@ -139,7 +213,7 @@ class SubscriptionController extends GetxController {
   Future<void> verifySubscription() async {
     try {
       final customerInfo = await Purchases.getCustomerInfo();
-      final isPro = customerInfo.entitlements.all['gold']?.isActive ?? false;
+      final isPro = _checkIsEntitled(customerInfo);
 
       if (isPro != hasPremium.value) {
         // Server status is different from local status
@@ -152,3 +226,5 @@ class SubscriptionController extends GetxController {
     }
   }
 }
+
+

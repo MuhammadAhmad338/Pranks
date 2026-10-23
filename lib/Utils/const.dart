@@ -194,3 +194,25 @@ const List<String> pianosounds = [
   "sounds/piano/piano3.mp3",
   "sounds/piano/piano4.mp3",
 ];
+
+const List<String> funnyimages = [
+  "assets/images/fart2.png",
+  "assets/images/burp3.png",
+  "assets/images/fart4.png",
+  "assets/images/burp5.png",
+  "assets/images/fart6.png",
+  "assets/images/burp7.png",
+  "assets/images/fart8.png",
+  "assets/images/prank_sounds.png",
+];
+
+const List<String> funnysounds = [
+  "sounds/funny/funny1.mp3",
+  "sounds/funny/funny2.mp3",
+  "sounds/funny/funny3.mp3",
+  "sounds/funny/funny4.mp3",
+  "sounds/funny/funny5.mp3",
+  "sounds/funny/funny6.mp3",
+  "sounds/funny/funny7.mp3",
+  "sounds/funny/funny8.mp3",
+];

@@ -2,12 +2,12 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:pranks/Utils/const.dart';
 import 'package:pranks/Utils/ccolors.dart';
-import 'package:pranks/Model/CarousalDataModel.dart';
-import 'package:pranks/View/Prank/View/prankView.dart';
 import 'package:pranks/Widgets/customAppBar.dart';
 import 'package:pranks/Widgets/gradientTile.dart';
-import 'package:pranks/View/Overview/View/overview.dart';
-import 'package:pranks/View/GetStarted/View/getStarted.dart';
+import 'package:pranks/Model/CarousalDataModel.dart';
+import 'package:pranks/View/Prank/View/prankView.dart';
+import 'package:pranks/View/Subscription/View/subscription.dart';
+import 'package:pranks/Controller/subscriptionController.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -17,6 +17,9 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  final SubscriptionController subscriptionController =
+      Get.find<SubscriptionController>();
+
   final List<CarouselItemModel> carouselData = [
     CarouselItemModel(
       label: 'Burp Sound',
@@ -88,6 +91,13 @@ class _HomeScreenState extends State<HomeScreen> {
       images: pianoimages,
       gradient: CColors.pinkGradient,
     ),
+    CarouselItemModel(
+      label: 'Tazer Sound',
+      image: 'assets/images/tazer1.png',
+      audioUrls: tazersounds,
+      images: tazerimages,
+      gradient: CColors.purpleGradient,
+    ),
   ];
 
   // Helper method to determine if an icon needs special sizing
@@ -101,32 +111,59 @@ class _HomeScreenState extends State<HomeScreen> {
     return 0.9; // Standard size for other icons
   }
 
+
+  void _onPrankTapped(CarouselItemModel item) {
+    if (subscriptionController.isPrankLocked(item.label)) {
+      Get.snackbar(
+        'Premium Prank',
+        '${item.label} is a premium sound. Upgrade to unlock all sounds!',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.black87,
+        colorText: Colors.amber,
+        margin: const EdgeInsets.all(12),
+        duration: const Duration(seconds: 3),
+      );
+      Get.to(() => const SubscriptionPage());
+    } else {
+      Get.to(() => PrankScreen(item: item));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const CustomAppBar(title: "Pranks"),
-      body: GridView.builder(
-        padding: const EdgeInsets.all(8.0),
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          crossAxisSpacing: 12,
-          mainAxisSpacing: 12,
-          childAspectRatio: 0.9,
-        ),
-        itemCount: carouselData.length,
-        itemBuilder: (context, index) {
-          final item = carouselData[index];
-          return Padding(
-            padding: const EdgeInsets.all(4.0),
-            child: GradientTile(
-              image: item.image,
-              gradient: item.gradient,
-              imageScale: getIconScale(item.label),
-              onTap: () => Get.to(() => PrankScreen(item: item)),
-            ),
-          );
-        },
-      ),
+      body: Obx(() {
+        // Trigger reactivity when hasPremium changes
+        final _ = subscriptionController.hasPremium.value;
+
+        return GridView.builder(
+          padding: const EdgeInsets.all(8.0),
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            crossAxisSpacing: 12,
+            mainAxisSpacing: 12,
+            childAspectRatio: 0.9,
+          ),
+          itemCount: carouselData.length,
+          itemBuilder: (context, index) {
+            final item = carouselData[index];
+            final isLocked = subscriptionController.isPrankLocked(item.label);
+
+            return Padding(
+              padding: const EdgeInsets.all(4.0),
+              child: GradientTile(
+                image: item.image,
+                gradient: item.gradient,
+                imageScale: getIconScale(item.label),
+                isLocked: isLocked,
+                onTap: () => _onPrankTapped(item),
+              ),
+            );
+          },
+        );
+      }),
     );
   }
 }
+

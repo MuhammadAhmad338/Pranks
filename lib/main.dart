@@ -1,11 +1,13 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:pranks/View/Splash/View/splash.dart';
 import 'package:pranks/Bindings/initialBindings.dart';
 import 'package:pranks/Controller/subscriptionController.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await GetStorage.init();
   runApp(const MyApp());
 }
 

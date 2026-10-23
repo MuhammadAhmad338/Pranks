@@ -1,8 +1,8 @@
 import 'package:get/get.dart';
+import '../../Home/View/home.dart';
 import 'package:flutter/material.dart';
 import 'package:pranks/Utils/ccolors.dart';
 import 'package:pranks/Widgets/customAppBar.dart';
-import '../../Home/View/home.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class OverviewScreen extends StatelessWidget {
@@ -94,7 +94,7 @@ class OverviewScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  _FeatureTile(
+                  const _FeatureTile(
                     icon: Icons.library_music_rounded,
                     title: "Sound Library",
                     description:
@@ -110,7 +110,7 @@ class OverviewScreen extends StatelessWidget {
                     gradient: CColors.yellowGradient,
                   ),
                   const SizedBox(height: 12),
-                  _FeatureTile(
+                  const _FeatureTile(
                     icon: Icons.vibration_rounded,
                     title: "Vibration Support",
                     description:
@@ -118,7 +118,7 @@ class OverviewScreen extends StatelessWidget {
                     gradient: CColors.pinkGradient,
                   ),
                   const SizedBox(height: 12),
-                  _FeatureTile(
+                  const _FeatureTile(
                     icon: Icons.share_rounded,
                     title: "Easy Sharing",
                     description:
@@ -135,20 +135,20 @@ class OverviewScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  _StepTile(
+                  const _StepTile(
                     stepNumber: "1",
                     title: "Choose a Category",
                     description:
                         "Browse through our collection of prank sound categories.",
                   ),
                   const SizedBox(height: 12),
-                  _StepTile(
+                  const _StepTile(
                     stepNumber: "2",
                     title: "Select a Sound",
                     description: "Tap on any sound to play it instantly.",
                   ),
                   const SizedBox(height: 12),
-                  _StepTile(
+                  const _StepTile(
                     stepNumber: "3",
                     title: "Prank Away!",
                     description:
