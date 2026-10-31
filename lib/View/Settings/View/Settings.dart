@@ -8,8 +8,6 @@ import '../../../Controller/flashController.dart';
 import '../../../Controller/switchController.dart';
 import 'package:pranks/Widgets/switchListTile.dart';
 import 'package:pranks/View/Subscription/View/subscription.dart';
-import 'package:pranks/View/Overview/View/overview.dart';
-import 'package:pranks/View/GetStarted/View/getStarted.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -100,18 +98,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 child: Column(
                   children: [
-                    _SettingsRow(
-                      icon: Icons.info_rounded,
-                      title: "Overview",
-                      onTap: () => Get.to(() => const OverviewScreen()),
-                    ),
-                    const Divider(height: 1, indent: 16, endIndent: 16),
-                    _SettingsRow(
-                      icon: Icons.play_circle_rounded,
-                      title: "Get Started",
-                      onTap: () => Get.to(() => const GetStartedScreen()),
-                    ),
-                    const Divider(height: 1, indent: 16, endIndent: 16),
                     _SettingsRow(
                       icon: Icons.workspace_premium_rounded,
                       title: "Subscription",

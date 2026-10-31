@@ -1,3 +1,5 @@
+const hasSeenOnboardingKey = 'hasSeenOnboarding';
+
 const settingsUrl = "assets/images/settings.png";
 const backUrl = "assets/images/backicon.png";
 const appBarCloud = "assets/images/appbarcloud.png";

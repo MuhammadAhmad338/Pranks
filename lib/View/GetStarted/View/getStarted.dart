@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:pranks/Utils/ccolors.dart';
 import 'package:pranks/Widgets/customAppBar.dart';
 import 'package:pranks/View/Overview/View/overview.dart' show OverviewScreen;
-import 'package:shared_preferences/shared_preferences.dart';
 
 class GetStartedScreen extends StatefulWidget {
   const GetStartedScreen({super.key});
@@ -174,15 +173,13 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
                     if (_currentPage > 0) const SizedBox(width: 12),
                     Expanded(
                       child: ElevatedButton(
-                        onPressed: () async {
+                        onPressed: () {
                           if (_currentPage < _onboardingItems.length - 1) {
                             _pageController.nextPage(
                               duration: const Duration(milliseconds: 300),
                               curve: Curves.easeInOut,
                             );
                           } else {
-                            final prefs = await SharedPreferences.getInstance();
-                            await prefs.setBool('hasSeenOnboarding', true);
                             Get.off(() => const OverviewScreen());
                           }
                         },
