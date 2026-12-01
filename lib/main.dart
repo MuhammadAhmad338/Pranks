@@ -19,7 +19,7 @@ class MyApp extends StatefulWidget {
 
 class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
   final SubscriptionController _subscriptionController =
-      Get.put(SubscriptionController());
+      Get.put(SubscriptionController(), permanent: true);
 
   @override
   void initState() {
