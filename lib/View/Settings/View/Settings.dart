@@ -25,147 +25,167 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
     return Scaffold(
       appBar: const CustomAppBar(title: "Settings", showSettingsIcon: false),
-      body: Padding(
-        padding: const EdgeInsets.all(12.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Container(
-              margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 6),
-              decoration: BoxDecoration(
-                color: CColors.whiteColor,
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: CColors.blackColor, width: 2.0),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.2),
-                    offset: const Offset(0, 7),
-                    blurRadius: 10,
-                    spreadRadius: 0,
-                  ),
-                ],
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(18, 22, 18, 32),
+        children: [
+          const _SectionLabel("Prank effects"),
+          _SettingsCard(
+            children: [
+              SwitchListTileWidget(
+                title: 'Flash',
+                subtitle: 'Flicker the torch with every sound',
+                icon: Icons.flash_on_rounded,
+                iconGradient: CColors.yellowGradient,
+                value: flashlightController.isSwitchEnabled,
+                onChanged: (bool value) {
+                  flashlightController.setSwitchEnabled(value);
+                },
               ),
-              child: Card(
-                elevation: 0, // Remove default card elevation
-                margin: EdgeInsets.zero, // Remove default card margin
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Column(
-                  children: [
-                    SwitchListTileWidget(
-                      title: 'FLASH',
-                      value: flashlightController.isSwitchEnabled,
-                      onChanged: (bool value) {
-                        flashlightController.setSwitchEnabled(value);
-                      },
-                    ),
-                    SwitchListTileWidget(
-                      title: 'VIBRATE',
-                      value: switchViewModel.vibrateSoundSwitch,
-                      onChanged: (bool value) {
-                        switchViewModel.enableVibration(value);
-                      },
-                    ),
-                  ],
-                ),
+              const _CardDivider(),
+              SwitchListTileWidget(
+                title: 'Vibrate',
+                subtitle: 'Shake the phone while it plays',
+                icon: Icons.vibration_rounded,
+                iconGradient: CColors.pinkGradient,
+                value: switchViewModel.vibrateSoundSwitch,
+                onChanged: (bool value) {
+                  switchViewModel.enableVibration(value);
+                },
               ),
-            ),
-            const SizedBox(height: 3),
-            Container(
-              margin: const EdgeInsets.symmetric(
-                vertical: 2,
-                horizontal: 6,
+            ],
+          ),
+          const SizedBox(height: 26),
+          const _SectionLabel("More"),
+          _SettingsCard(
+            children: [
+              _SettingsRow(
+                icon: Icons.workspace_premium_rounded,
+                gradient: CColors.orangeGradient,
+                title: "Subscription",
+                onTap: () => Get.to(() => const SubscriptionPage()),
               ),
-              decoration: BoxDecoration(
-                color: CColors.whiteColor,
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: CColors.blackColor, width: 2.0),
-                boxShadow: [
-                  BoxShadow(
-                    blurRadius: 10,
-                    spreadRadius: 0,
-                    offset: const Offset(0, 7),
-                    color: Colors.black.withValues(alpha: 0.2),
-                  ),
-                ],
+              const _CardDivider(),
+              _SettingsRow(
+                icon: Icons.star_rounded,
+                gradient: CColors.yellowGradient,
+                title: "Rate Us",
+                onTap: () async {
+                  final Uri url = Uri.parse(
+                      "https://play.google.com/store/apps/details?id=com.yourprankname.pranks");
+                  if (await canLaunchUrl(url)) {
+                    await launchUrl(url, mode: LaunchMode.externalApplication);
+                  } else {
+                    // fallback message
+                    Get.snackbar(
+                      "Error",
+                      "Could not open the store link.",
+                      snackPosition: SnackPosition.BOTTOM,
+                    );
+                  }
+                },
               ),
-              child: Card(
-                elevation: 0,
-                margin: EdgeInsets.zero,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Column(
-                  children: [
-                    _SettingsRow(
-                      icon: Icons.workspace_premium_rounded,
-                      title: "Subscription",
-                      onTap: () => Get.to(() => const SubscriptionPage()),
-                    ),
-                    const Divider(height: 1, indent: 16, endIndent: 16),
-                    _SettingsRow(
-                      icon: Icons.star_rounded,
-                      title: "Rate Us",
-                      onTap: () async {
-                        final Uri url = Uri.parse(
-                            "https://play.google.com/store/apps/details?id=com.yourprankname.pranks");
-                        if (await canLaunchUrl(url)) {
-                          await launchUrl(url,
-                              mode: LaunchMode.externalApplication);
-                        } else {
-                          // fallback message
-                          Get.snackbar(
-                            "Error",
-                            "Could not open the store link.",
-                            snackPosition: SnackPosition.BOTTOM,
-                          );
-                        }
-                      },
-                    ),
-                    const Divider(height: 1, indent: 16, endIndent: 16),
-                    _SettingsRow(
-                      icon: Icons.privacy_tip_rounded,
-                      title: "Privacy Policy",
-                      onTap: () async {
-                        final Uri url = Uri.parse(
-                            'https://sites.google.com/view/pranks-privacy-policy/home');
+              const _CardDivider(),
+              _SettingsRow(
+                icon: Icons.privacy_tip_rounded,
+                gradient: CColors.blueGradient,
+                title: "Privacy Policy",
+                onTap: () async {
+                  final Uri url = Uri.parse(
+                      'https://sites.google.com/view/pranks-privacy-policy/home');
 
-                        if (await canLaunchUrl(url)) {
-                          await launchUrl(url,
-                              mode: LaunchMode.externalApplication);
-                        } else {
-                          throw 'Could not launch $url';
-                        }
-                      },
-                    ),
-                    const Divider(height: 1, indent: 16, endIndent: 16),
-                    _SettingsRow(
-                      icon: Icons.share_rounded,
-                      title: "Share Apps",
-                      onTap: () {
-                        Share.share(
-                            'Check out this amazing app: https://play.google.com/store/apps/details?id=com.yourprankname.pranks');
-                      },
-                    ),
-                  ],
-                ),
+                  if (await canLaunchUrl(url)) {
+                    await launchUrl(url, mode: LaunchMode.externalApplication);
+                  } else {
+                    throw 'Could not launch $url';
+                  }
+                },
               ),
-            )
-          ],
+              const _CardDivider(),
+              _SettingsRow(
+                icon: Icons.share_rounded,
+                gradient: CColors.greenGradient,
+                title: "Share App",
+                onTap: () {
+                  Share.share(
+                      'Check out this amazing app: https://play.google.com/store/apps/details?id=com.yourprankname.pranks');
+                },
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SectionLabel extends StatelessWidget {
+  final String text;
+  const _SectionLabel(this.text);
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 6, bottom: 10),
+      child: Text(
+        text.toUpperCase(),
+        style: const TextStyle(
+          fontSize: 18,
+          letterSpacing: 1.4,
+          color: CColors.inkSoftColor,
         ),
       ),
     );
   }
 }
 
+class _SettingsCard extends StatelessWidget {
+  final List<Widget> children;
+  const _SettingsCard({required this.children});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: CColors.whiteColor,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: CColors.inkColor, width: 2.5),
+        boxShadow: CColors.stickerShadow(5),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(21.5),
+        child: Material(
+          color: CColors.whiteColor,
+          child: Column(children: children),
+        ),
+      ),
+    );
+  }
+}
+
+class _CardDivider extends StatelessWidget {
+  const _CardDivider();
+
+  @override
+  Widget build(BuildContext context) {
+    return Divider(
+      height: 1,
+      thickness: 1.5,
+      indent: 74,
+      endIndent: 16,
+      color: CColors.inkColor.withValues(alpha: 0.1),
+    );
+  }
+}
+
 class _SettingsRow extends StatelessWidget {
   final IconData icon;
+  final List<Color> gradient;
   final String title;
   final VoidCallback onTap;
 
   const _SettingsRow({
     required this.icon,
+    required this.gradient,
     required this.title,
     required this.onTap,
   });
@@ -173,12 +193,21 @@ class _SettingsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      leading: Icon(icon, color: CColors.purpleAccentColor),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      leading: SettingsIconChip(icon: icon, gradient: gradient),
       title: Text(
-        title,
-        style: const TextStyle(fontSize: 20),
+        title.toUpperCase(),
+        style: const TextStyle(
+          fontSize: 21,
+          letterSpacing: 1,
+          color: CColors.inkColor,
+        ),
       ),
-      trailing: const Icon(Icons.chevron_right_rounded),
+      trailing: const Icon(
+        Icons.chevron_right_rounded,
+        color: CColors.inkColor,
+        size: 28,
+      ),
       onTap: onTap,
     );
   }

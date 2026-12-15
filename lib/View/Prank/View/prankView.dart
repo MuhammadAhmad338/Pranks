@@ -17,48 +17,43 @@ class PrankScreen extends StatelessWidget {
     final subscriptionController = Get.find<SubscriptionController>();
 
     return Scaffold(
-      appBar: CustomAppBar(title: item.label),
-      body: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: GridView.builder(
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            crossAxisSpacing: 12,
-            mainAxisSpacing: 12,
-            childAspectRatio: 1.0,
-          ),
-          itemCount: item.images.length,
-          itemBuilder: (context, index) {
-            return Padding(
-              padding: const EdgeInsets.all(4.0),
-              child: GradientTile(
-                image: item.images[index],
-                gradient: item.gradient,
-                imageFit: BoxFit.cover,
-                onTap: () {
-                  if (subscriptionController.isPrankLocked(item.label)) {
-                    Get.snackbar(
-                      'Premium Prank',
-                      'Unlock premium to access ${item.label} sounds!',
-                      snackPosition: SnackPosition.BOTTOM,
-                    );
-                    Get.to(() => const SubscriptionPage());
-                    return;
-                  }
-                  Get.to(() => PrankScreenView(
-                        label: item.label,
-                        audio: item.audioUrls[index],
-                        images: item.images,
-                        audios: item.audioUrls,
-                        initialIndex: index,
-                      ));
-                },
-              ),
-            );
-          },
+      appBar: CustomAppBar(title: item.label, gradient: item.gradient),
+      body: GridView.builder(
+        padding: const EdgeInsets.fromLTRB(16, 22, 16, 32),
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+          crossAxisSpacing: 16,
+          mainAxisSpacing: 20,
+          childAspectRatio: 0.9,
         ),
+        itemCount: item.images.length,
+        itemBuilder: (context, index) {
+          return GradientTile(
+            image: item.images[index],
+            gradient: item.gradient,
+            imageFit: BoxFit.cover,
+            label: "Sound ${index + 1}",
+            onTap: () {
+              if (subscriptionController.isPrankLocked(item.label)) {
+                Get.snackbar(
+                  'Premium Prank',
+                  'Unlock premium to access ${item.label} sounds!',
+                  snackPosition: SnackPosition.BOTTOM,
+                );
+                Get.to(() => const SubscriptionPage());
+                return;
+              }
+              Get.to(() => PrankScreenView(
+                    label: item.label,
+                    audio: item.audioUrls[index],
+                    images: item.images,
+                    audios: item.audioUrls,
+                    initialIndex: index,
+                  ));
+            },
+          );
+        },
       ),
     );
   }
 }
-
