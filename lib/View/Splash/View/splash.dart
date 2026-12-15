@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:pranks/Utils/ccolors.dart';
 import 'package:pranks/Utils/const.dart';
+import 'package:pranks/Widgets/strokeText.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:pranks/View/Home/View/home.dart' show HomeScreen;
 import 'package:pranks/View/GetStarted/View/getStarted.dart'
@@ -110,21 +111,37 @@ class _SplashScreenState extends State<SplashScreen>
                         opacity: _titleOpacity.value,
                         child: ScaleTransition(
                           scale: _titleScale,
-                          child: const Text(
-                            "PRANKS",
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 44,
-                              color: CColors.blackColor,
-                              wordSpacing: 1,
-                              shadows: [
-                                Shadow(
-                                  color: CColors.blackColor,
-                                  offset: Offset(0, 2),
-                                  blurRadius: 3,
+                          child: Column(
+                            children: [
+                              Container(
+                                width: 150,
+                                height: 150,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(38),
+                                  border: Border.all(
+                                      color: CColors.inkColor, width: 4),
+                                  boxShadow: CColors.stickerShadow(7),
                                 ),
-                              ],
-                            ),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(34),
+                                  child: Image.asset(
+                                    "assets/images/pranksounds.png",
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 26),
+                              const StrokeText("PRANKS", fontSize: 64),
+                              const SizedBox(height: 6),
+                              const Text(
+                                "THE ULTIMATE SOUNDBOARD",
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  letterSpacing: 2,
+                                  color: CColors.inkColor,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ),
@@ -135,9 +152,9 @@ class _SplashScreenState extends State<SplashScreen>
                           width: 35,
                           height: 35,
                           child: CircularProgressIndicator(
-                            strokeWidth: 8,
+                            strokeWidth: 6,
                             strokeCap: StrokeCap.round,
-                            color: CColors.blackColor,
+                            color: CColors.inkColor,
                           ),
                         ),
                       ),
